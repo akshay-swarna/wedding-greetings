@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- FLOATING WEDDING PETALS -->
+<div class="petal-layer" aria-hidden="true">
+    <span>✿</span>
+    <span>❀</span>
+    <span>✿</span>
+    <span>❀</span>
+    <span>✿</span>
+    <span>❀</span>
+    <span>✿</span>
+    <span>❀</span>
+</div>
+
+<div id="particles"></div>
+<div id="flash"></div>
+<div class="frame"><i></i><i></i><i></i><i></i></div>
+
+<!-- ============ OPENING ============ -->
+<section id="opening">
+  <div class="opening-card">
+    <span class="corner tl"></span><span class="corner tr"></span>
+    <span class="corner bl"></span><span class="corner br"></span>
+
+    <!-- temple arch -->
+    <svg class="arch" viewBox="0 0 856 262" aria-hidden="true">
+      <defs>
+        <linearGradient id="archGold" x1="0" x2="1">
+          <stop offset="0" stop-color="#b9893a"/><stop offset=".5" stop-color="#f6e2a8"/><stop offset="1" stop-color="#b9893a"/>
+        </linearGradient>
+        <linearGradient id="archFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#a02440" stop-opacity=".55"/><stop offset="1" stop-color="#6b1630" stop-opacity=".18"/>
+        </linearGradient>
+      </defs>
+      <path d="M0 262C0 214 24 186 72 168C102 157 126 152 152 150C216 146 262 120 310 84C346 58 390 40 428 28C466 40 510 58 546 84C594 120 640 146 704 150C730 152 754 157 784 168C832 186 856 214 856 262L856 0L0 0Z" fill="url(#archFill)"/>
+      <path transform="translate(0 12)" d="M0 262C0 214 24 186 72 168C102 157 126 152 152 150C216 146 262 120 310 84C346 58 390 40 428 28C466 40 510 58 546 84C594 120 640 146 704 150C730 152 754 157 784 168C832 186 856 214 856 262" fill="none" stroke="url(#archGold)" stroke-width="2" opacity=".6"/>
+      <path d="M0 262C0 214 24 186 72 168C102 157 126 152 152 150C216 146 262 120 310 84C346 58 390 40 428 28C466 40 510 58 546 84C594 120 640 146 704 150C730 152 754 157 784 168C832 186 856 214 856 262" fill="none" stroke="url(#archGold)" stroke-width="4"/>
+      <circle cx="428" cy="17" r="5" fill="#f6e2a8"/>
+    </svg>
+
+    <!-- hanging lanterns -->
+    <div class="lantern l1" aria-hidden="true"><img src="deco-lantern.png" alt=""></div>
+    <div class="lantern l2" aria-hidden="true"><img src="deco-lantern.png" alt=""></div>
+    <div class="lantern l3" aria-hidden="true"><img src="deco-lantern.png" alt=""></div>
+
+    <img class="lotus-top" src="deco-lotus.png" alt="">
+    <p class="eyebrow">A Royal Celebration of Love</p>
+    <div class="ornament"></div>
+    <img class="temple" src="deco-temple.png" alt="">
+    <p class="intro">With the Blessings of our Elders</p>
+    <h1 class="script gold-text">Wedding<br>Invitation</h1>
+    <img class="hearts-divider" src="deco-hearts.png" alt="">
+
+    <div class="envelope" id="weddingEnvelope">
+      <div class="envelope-back"></div>
+      <div class="envelope-letter"></div>
+      <div class="envelope-front"></div>
+      <div class="envelope-flap">
+        <div class="flap-front"></div>
+        <div class="flap-back"></div>
+      </div>
+      <div class="seal">
+        <div class="seal-half l"><span>A&amp;S</span></div>
+        <div class="seal-half r"><span>A&amp;S</span></div>
+      </div>
+      <img class="env-flower tl" src="deco-rose-a.png" alt="">
+      <img class="env-flower br" src="deco-rose-b.png" alt="">
+    </div>
+
+    <div class="ornament lower-ornament"></div>
+    <p class="open-text">An Invitation to<br>Join Us in Our Special Day</p>
+    <div class="btn-row">
+      <span class="btn-orn" aria-hidden="true">❦</span>
+      <button class="btn" id="openBtn" type="button">Open Invitation</button>
+      <span class="btn-orn flip" aria-hidden="true">❦</span>
+    </div>
+
+    <!-- bottom elephants and lotus -->
+    <img class="deco-bottom lotus-bottom" src="deco-lotus.png" alt="">
+    <img class="deco-bottom elephant el" src="deco-elephant.png" alt="">
+    <img class="deco-bottom elephant er" src="deco-elephant.png" alt="">
+  </div>
+</section>
+
+<!-- ============ MAIN ============ -->
+<main id="invitation">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="mandala" id="mandala"></div>
+    <div class="hero-inner">
+      <p class="eyebrow">Together with your families</p>
+      <p id="personalWelcome" class="personal-welcome"></p>
+      <p class="hero-sub">We request your presence at the wedding of</p>
+
+    <h1 class="name script gold-text" data-name="groom">Groom</h1>
+    <div class="amp">&amp;</div>
+    <h1 class="name script gold-text" data-name="bride">Bride</h1>
+
+      <div class="ornament"></div>
+      <p class="hero-date" id="heroDate">Date to be announced</p>
+      <p class="hero-venue" id="heroVenue">Venue to be announced</p>
+
+      <div class="scroll-hint"><span></span></div>
+    </div>
+  </section>
+
+  <!-- COUPLE -->
+  <section class="block reveal">
+    <p class="eyebrow">A Love Story of</p>
+    <h2>The Beautiful Couple</h2>
+    <div class="ornament"></div>
+    <p class="lead">Two hearts, two families, one beautiful journey — began with love and blessed by all who hold us dear.</p>
+
+
+<div class="couple-grid">
+    <figure class="arch" id="brideArch">
+        <div class="arch-frame">
+            <div class="photo">
+                <img src="bride.png" alt="Bride - Swarna Anugraha V">
+            </div>
+        </div>
+        <figcaption>
+            <h3>The Bride</h3>
+            <p data-name="bride">Swarna Anugraha V</p>
+            <em>Grace &amp; Elegance</em>
+        </figcaption>
+    </figure>
+
+    <figure class="arch" id="groomArch">
+        <div class="arch-frame">
+            <div class="photo">
+                <img src="groom.png" alt="Groom - Akshay U">
+            </div>
+        </div>
+        <figcaption>
+            <h3>The Groom</h3>
+            <p data-name="groom">Akshay U</p>
+            <em>Charm &amp; Handsome</em>
+        </figcaption>
+    </figure>
+</div>
+
+  </section>
+
+
+<div class="timeline-section reveal">
+
+    <div class="timeline-heading">
+        <span class="gold-line"></span>
+        <p>CELEBRATING OUR UNION</p>
+        <h2>Wedding Celebrations</h2>
+        <span class="gold-line"></span>
+    </div>
+
+    <div class="timeline" id="timeline"></div>
+
+</div>
+
+
+<!-- OUR TOGETHER PORTRAIT -->
+<section class="couple-section reveal">
+    <div class="couple-heading">
+        <span class="gold-line"></span>
+        <p>THE BEGINNING OF FOREVER</p>
+        <h2>Two Hearts, One Journey</h2>
+        <span class="gold-line"></span>
+    </div>
+
+    <div class="pair-portrait">
+<div class="pair-frame">
+    <div class="frame-corners"><span></span></div>
+    <img src="pair.png" alt="Akshay and Swarna - Together Forever">
+</div>
+        <div class="pair-heart">♥</div>
+    </div>
+</section>
+<!-- END COUPLE SECTION -->
+
+    <!-- WEDDING VENUE PHOTO & MAP -->
+<div class="venue-location">
+
+    <div class="venue-photo">
+        <img src="marriagehall.png" alt="S. Ezhil Marriage Hall, Minjur">
+    </div>
+
+    <div class="venue-map">
+        <iframe
+            src="https://maps.google.com/maps?q=77J2%2BX2Q%2C%20Minjur%2C%20Tamil%20Nadu%20601203&output=embed"
+            loading="lazy"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <a
+       href="https://maps.app.goo.gl/n6XW2bRr4YypvNzz9"
+        target="_blank"
+        rel="noopener"
+        class="btn venue-map-btn">
+        VIEW LOCATION
+    </a>
+
+</div>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section class="block reveal">
+    <p class="eyebrow">Counting Down For</p>
+    <h2>Our Special Day</h2>
+    <div class="ornament"></div>
+
+    <div class="countdown">
+      <div class="count-box"><div class="number" id="days">--</div><div class="label">Days</div></div>
+      <div class="count-box"><div class="number" id="hours">--</div><div class="label">Hours</div></div>
+      <div class="count-box"><div class="number" id="minutes">--</div><div class="label">Minutes</div></div>
+      <div class="count-box"><div class="number" id="seconds">--</div><div class="label">Seconds</div></div>
+    </div>
+    <p class="lead small" id="countdownMessage">Our countdown begins when the wedding date is announced.</p>
+  </section>
+  <!-- OUR LOVE STORY -->
+<section class="love-story-section">
+
+    <div class="love-story-heading">
+        <p>CHAPTERS OF OUR JOURNEY</p>
+        <h2>Our Love Story</h2>
+        <div class="ornament"></div>
+        <span>Every picture holds a beautiful memory...</span>
+    </div>
+
+    <div class="love-story-container">
+
+        <div class="love-story-card">
+            <div class="love-story-image">
+                <img src="love1.png" alt="A Beautiful Beginning">
+            </div>
+            <div class="love-story-text">
+                <span>CHAPTER 01</span>
+                <h3>A Beautiful Beginning</h3>
+                <p>Every great love story begins with a moment that makes two hearts feel at home.</p>
+            </div>
+        </div>
+
+        <div class="love-story-card reverse">
+            <div class="love-story-image">
+                <img src="love2.png" alt="Two Hearts Meet">
+            </div>
+            <div class="love-story-text">
+
+                <span>CHAPTER 02</span>
+                <h3>A Charming Soul</h3>
+                <p>A gentle smile, a heart full of dreams, and a beautiful journey waiting ahead.</p>
+
+            </div>
+        </div>
+        <!-- CHAPTER 08 - FIRST COUPLE PHOTO -->
+<div class="love-story-card reverse">
+    <div class="love-story-image">
+        <img src="love8.png" alt="Their First Couple Photograph">
+    </div>
+    <div class="love-story-text">
+        <span>CHAPTER 08</span>
+        <h3>Our First Memory</h3>
+        <p>One beautiful photograph, two hearts smiling , and the beginning of a lifetime of memories.</p>
+    </div>
+</div>
+
+        <div class="love-story-card">
+            <div class="love-story-image">
+                <img src="love3.png" alt="Beautiful Memories">
+            </div>
+            <div class="love-story-text">
+                <span>CHAPTER 03</span>
+                <h3>Beautiful Memories</h3>
+                <p>Little moments become memories that will last forever.</p>
+            </div>
+        </div>
+
+        <div class="love-story-card reverse">
+            <div class="love-story-image">
+                <img src="love4.png" alt="A Promise Forever">
+            </div>
+            <div class="love-story-text">
+                <span>CHAPTER 04</span>
+                <h3>A Promise Forever</h3>
+                <p>With love in our hearts, We choose to walk hand in hand through every tomorrow.</p>
+            </div>
+        </div>
+
+
+
+<!-- CHAPTER 09 - CHILDHOOD MEMORIES -->
+<div class="love-story-card chapter-nine">
+    <div class="love-story-image">
+        <img src="love9.png"
+             alt="Akshay and Swarna's childhood memories">
+    </div>
+
+    <div class="love-story-text">
+        <span>CHAPTER 09</span>
+        <h3>Little Moments, Big Love</h3>
+        <p>
+            From innocent smiles to precious moments,
+            every memory became part of their story.
+        </p>
+    </div>
+</div> <!-- End love-story-container -->
+<!-- LOVE STORY GRAND FINALE -->
+<div class="love-story-finale">
+    <div class="finale-flower">❀</div>
+    <div class="finale-heart">♥</div>
+    <h2>And Our Forever Begins...</h2>
+    <div class="ornament"></div>
+    <p>
+        Two hearts, one promise, one beautiful lifetime.
+        <br>
+        A new chapter begins with love and blessings.
+    </p>
+    <div class="finale-flower">❀</div>
+</div>
+</section>
+<!-- FOOTER -->
+<footer class="reveal">
+    <div class="ornament"></div>
+    <p class="eyebrow">With Love &amp; Blessings</p>
+    <h2 class="script gold-text big">We Await Your Presence</h2>
+    <div class="heart">♥</div>
+    <p class="tag">Celebrate Love · Cherish Forever</p>
+</footer>
+
+</main>
+
+<!-- WEDDING BACKGROUND MUSIC -->
+<audio id="weddingMusic" loop preload="auto">
+    <source src="wedding-music.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicToggle" class="music-toggle"
+        type="button" aria-label="Play wedding music">
+    ♫
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
