@@ -2781,3 +2781,23 @@ footer{padding-top:10px !important;padding-bottom:96px !important}
         object-position: center top !important;
     }
 }
+/* SCROLL DOWN TEXT */
+.scroll-hint-text {
+    margin-top: 10px;
+    color: #d8b66e;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-align: center;
+    text-transform: uppercase;
+    animation: scrollTextPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollTextPulse {
+    0%, 100% {
+        opacity: 0.5;
+    }
+    50% {
+        opacity: 1;
+    }
+}
