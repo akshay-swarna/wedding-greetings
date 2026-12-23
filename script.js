@@ -25,10 +25,13 @@ events: [
         time: "Monday<br>1<sup>st</sup> February 2027<br>6:00 AM – 7:30 AM",
         title: "Wedding Ceremony · Muhurtham",
         note: "Two hearts unite in the sacred bond of marriage"
+    },
+    {
+        time: "Sunday<br>7<sup>th</sup> February 2027<br>6:30 PM onwards",
+        title: "Post-Wedding Reception",
+        note: "Celebrating the newlyweds and welcoming the bride home<br>(Venue: Town Hall, Cuddalore)"
     }
 ],
-
-
 
   whatsappMessage: `💐 WITH JOYFUL HEARTS 💐
 
@@ -50,6 +53,14 @@ T. H. Road, Minjur.
 
 📍 Google Maps:
 https://maps.app.goo.gl/n6XW2bRr4YypvNzz9
+✨ POST-WEDDING RECEPTION
+📅 Sunday, 7th February 2027
+🕡 6:30 PM onwards
+
+Celebrating the newlyweds and welcoming the bride home.
+
+📍 VENUE
+Town Hall, Cuddalore.
 
 Your gracious presence and blessings will make our celebration truly special.
 
